@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Sua Loja Online</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Sua Loja</a>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="loja.html">Loja</a>
+            <a href="carrinho.html">Carrinho (<span id="contador-carrinho">0</span>)</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Seu Carrinho</h1>
+        
+        <div id="itens-carrinho" class="itens-carrinho">
+            <p id="carrinho-vazio-msg" class="carrinho-vazio-msg" style="display: none;">Seu carrinho está vazio.</p>
+        </div>
+
+        <div id="resumo-compra" class="resumo-compra" style="display: none;">
+            <div class="total">
+                <span>Total:</span>
+                <span id="total-carrinho">R$ 0,00</span>
+            </div>
+            
+            <div class="form-pedido-container">
+                <h2>Finalizar Pedido</h2>
+                <form id="form-finalizar-pedido">
+                    <h3>Seus Dados</h3>
+                    <div class="form-group">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endereco">Endereço:</label>
+                        <input type="text" id="endereco" name="endereco" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contato">Contato (Telefone/Email):</label>
+                        <input type="text" id="contato" name="contato" required>
+                    </div>
+
+                    <h3>Forma de Pagamento</h3>
+                    <div class="form-group-pagamento">
+                        <label>
+                            <input type="radio" name="pagamento" value="pix" checked>
+                            Pix
+                        </label>
+                        <label>
+                            <input type="radio" name="pagamento" value="deposito">
+                            Depósito Bancário
+                        </label>
+                    </div>
+
+                    <div id="info-pix" class="info-pagamento">
+                        <p><strong>Chave Pix (Telefone):</strong> 43 99999-9999</p>
+                    </div>
+                    <div id="info-deposito" class="info-pagamento" style="display: none;">
+                        <p><strong>Banco:</strong> Banco do Exemplo</p>
+                        <p><strong>Agência:</strong> 1234</p>
+                        <p><strong>Conta Corrente:</strong> 56789-0</p>
+                    </div>
+                    
+                    <button type="submit" class="btn-gerar-pdf">Gerar PDF da Compra</button>
+                    <button type="button" id="btn-limpar-carrinho" class="btn-limpar">Limpar Carrinho</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sua Loja Online</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

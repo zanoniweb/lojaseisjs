@@ -1,0 +1,463 @@
+/* --- Variaveis para facilitar a personalização --- */
+:root {
+    --cor-principal: #007BFF;
+    --cor-secundaria: #6c757d;
+    --cor-fundo: #f8f9fa;
+    --cor-texto: #333;
+    --cor-borda: #ddd;
+    --sombra-leve: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Estilos Gerais --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* --- Cabeçalho (Header) e Menu de Navegação (Nav) --- */
+header {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: var(--sombra-leve);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--cor-principal);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--cor-secundaria);
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--cor-principal);
+}
+
+/* --- Conteúdo Principal (Main) --- */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--cor-principal);
+}
+
+/* --- Barra de Pesquisa --- */
+.search-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#campo-pesquisa {
+    width: 100%;
+    max-width: 500px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+#campo-pesquisa:focus {
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* --- Container de Produtos (Galeria) --- */
+.produtos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+/* --- Card de Produto --- */
+.produto-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: var(--sombra-leve);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.produto-card:hover {
+    transform: translateY(-5px);
+}
+
+.produto-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.produto-card h3 {
+    font-size: 1.25rem;
+    margin: 1rem 0 0.5rem;
+    color: var(--cor-texto);
+}
+
+.produto-card p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--cor-principal);
+    margin-bottom: 1rem;
+}
+
+.btn-adicionar {
+    background-color: var(--cor-principal);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-adicionar:hover {
+    background-color: #0056b3;
+}
+
+/* --- Estilos para o Pop-up (Modal) --- */
+dialog {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    padding: 2rem;
+    width: 90%;
+    max-width: 400px;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-conteudo {
+    text-align: center;
+    position: relative;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--cor-secundaria);
+    cursor: pointer;
+    background: white;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-conteudo p {
+    font-size: 1.2rem;
+    color: var(--cor-texto);
+}
+
+.modal-conteudo p.modal-item {
+    font-weight: 600;
+    margin-top: 0.5rem;
+    color: var(--cor-principal);
+}
+
+.modal-botoes {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.modal-botoes button, .btn-ir-carrinho {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    color: #fff;
+    background-color: var(--cor-secundaria);
+    transition: background-color 0.3s ease;
+}
+
+.modal-botoes button:hover {
+    background-color: #5a6268;
+}
+
+.btn-ir-carrinho {
+    background-color: var(--cor-principal);
+}
+
+.btn-ir-carrinho:hover {
+    background-color: #0056b3;
+}
+
+/* --- Estilos do Carrinho de Compras --- */
+.itens-carrinho {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.carrinho-vazio-msg {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--cor-secundaria);
+}
+
+.carrinho-item {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: var(--sombra-leve);
+}
+
+.item-imagem {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 1rem;
+}
+
+.item-info {
+    flex-grow: 1;
+}
+
+.item-nome {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.item-preco {
+    color: var(--cor-principal);
+    font-weight: 600;
+    margin: 0.25rem 0;
+}
+
+/* Estilos para o controle de quantidade no carrinho */
+.item-quantidade-controle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.5rem;
+}
+
+.item-quantidade-controle span {
+    font-weight: bold;
+    font-size: 1.1rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+.btn-quantidade {
+    background-color: var(--cor-principal);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-quantidade:hover {
+    background-color: #0056b3;
+}
+
+.btn-remover {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-remover:hover {
+    background-color: #c82333;
+}
+
+.resumo-compra {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: var(--sombra-leve);
+}
+
+.total {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-principal);
+}
+
+/* --- Formulário de Cliente e Pagamento --- */
+.form-pedido-container {
+    margin-top: 2rem;
+    padding: 2rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: var(--sombra-leve);
+}
+
+.form-pedido-container h2, .form-pedido-container h3 {
+    text-align: center;
+    color: var(--cor-principal);
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.form-group-pagamento {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-group-pagamento label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+    font-size: 1rem;
+}
+
+.form-group-pagamento input[type="radio"] {
+    width: auto;
+    margin-right: 0.5rem;
+}
+
+.info-pagamento {
+    background-color: #e9ecef;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.info-pagamento p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.btn-gerar-pdf {
+    width: 100%;
+    background-color: var(--cor-principal);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-gerar-pdf:hover {
+    background-color: #0056b3;
+}
+
+.btn-limpar {
+    width: 100%;
+    margin-top: 1rem;
+    background-color: var(--cor-secundaria);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-limpar:hover {
+    background-color: #5a6268;
+}
+
+/* --- Rodapé (Footer) --- */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #333;
+    color: #fff;
+    margin-top: 2rem;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        margin-top: 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    nav a {
+        padding: 0.5rem 0;
+    }
+}

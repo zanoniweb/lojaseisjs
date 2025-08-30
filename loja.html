@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja - Sua Loja Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Sua Loja</a>
+        <nav>
+
+            <a href="index.html">Início</a>
+            <a href="carrinho.html">Carrinho (<span id="contador-carrinho">0</span>)</a>
+            <a href="contato.html">Contato</a>
+            
+        </nav>
+    </header>
+
+    <main>
+        <h1>Nossos Produtos</h1>
+        <div class="search-container">
+            <input type="text" id="campo-pesquisa" placeholder="Buscar produtos...">
+        </div>
+        
+        <section id="lista-produtos" class="produtos-container">
+            </section>
+    </main>
+    
+    <dialog id="modal-adicionado">
+        <div class="modal-conteudo">
+            <span class="fechar-modal">&times;</span>
+            <p>✅ Item adicionado ao carrinho!</p>
+            <p id="nome-produto-modal" class="modal-item"></p>
+            <div class="modal-botoes">
+                <button onclick="continuarComprando()">Continuar Comprando</button>
+                <a href="carrinho.html" class="btn-ir-carrinho">Ir para o Carrinho</a>
+            </div>
+        </div>
+    </dialog>
+
+    <footer>
+        <p>&copy; 2025 Sua Loja Online</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
